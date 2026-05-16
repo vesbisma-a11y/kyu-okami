@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Alfindo</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        neonBlue: '#00f3ff',
+                        neonPurple: '#bc13fe',
+                        darkBg: '#0b0f19',
+                        cardBg: '#151b2b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0f19;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0b0f19;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            border-top-color: #00f3ff;
+            border-bottom-color: #bc13fe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Neon & Glassmorphism */
+        .glass {
+            background: rgba(21, 27, 43, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #00f3ff, #bc13fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .neon-box {
+            background: #151b2b;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .neon-box:hover {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4), inset 0 0 10px rgba(188, 19, 254, 0.1);
+            border-color: #00f3ff;
+            transform: translateY(-5px);
+        }
+
+        .btn-neon {
+            background: transparent;
+            color: #00f3ff;
+            border: 1px solid #00f3ff;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            transition: all 0.3s;
+        }
+        .btn-neon:hover {
+            background: #00f3ff;
+            color: #0b0f19;
+            box-shadow: 0 0 20px #00f3ff;
+        }
+
+        .btn-neon-purple {
+            background: #bc13fe;
+            color: white;
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+            transition: all 0.3s;
+        }
+        .btn-neon-purple:hover {
+            background: #d44cff;
+            box-shadow: 0 0 25px rgba(188, 19, 254, 0.8);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #00f3ff; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonPurple selection:text-white">
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#beranda" class="text-2xl font-space font-bold tracking-wider">
+                        ALFIN<span class="text-gradient">DO.</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-gray-300 hover:text-neonBlue transition">Beranda</a>
+                    <a href="#tentang" class="text-gray-300 hover:text-neonBlue transition">Tentang</a>
+                    <a href="#layanan" class="text-gray-300 hover:text-neonBlue transition">Layanan</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-neonBlue transition">Portfolio</a>
+                    <a href="#kontak" class="text-gray-300 hover:text-neonBlue transition">Kontak</a>
+                </div>
+                
+                <div class="hidden md:flex">
+                    <a href="#kontak" class="btn-neon px-6 py-2 rounded-full font-semibold text-sm">Hire Me</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-b border-neonBlue">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#beranda" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-neonBlue mobile-link">Beranda</a>
+                <a href="#tentang" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-neonBlue mobile-link">Tentang</a>
+                <a href="#layanan" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-neonBlue mobile-link">Layanan</a>
+                <a href="#portfolio" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-neonBlue mobile-link">Portfolio</a>
+                <a href="#kontak" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-neonBlue mobile-link">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <!-- Abstract Background Elements -->
+        <div class="absolute top-1/4 left-0 w-72 h-72 bg-neonBlue rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-0 w-72 h-72 bg-neonPurple rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center lg:text-left flex flex-col lg:flex-row items-center">
+            <div class="w-full lg:w-1/2 reveal">
+                <p class="text-neonBlue font-semibold tracking-wide mb-2 uppercase">Selamat Datang di Masa Depan</p>
+                <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                    Bangun Website <br>
+                    <span class="text-gradient">Bisnis Impianmu</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto lg:mx-0">
+                    Saya Alfindo, pengembang web profesional yang siap mengubah ide bisnismu menjadi website modern, cepat, dan responsif. Tingkatkan penjualan dan kredibilitas usahamu sekarang.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#portfolio" class="btn-neon-purple px-8 py-3 rounded-full font-bold text-lg text-center">Lihat Portfolio</a>
+                    <a href="#layanan" class="btn-neon px-8 py-3 rounded-full font-bold text-lg text-center">Layanan Saya</a>
+                </div>
+            </div>
+            
+            <div class="w-full lg:w-1/2 mt-16 lg:mt-0 reveal">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-neonBlue to-neonPurple rounded-full blur-2xl opacity-30"></div>
+                    <img src="gambar4.png" alt="Web Development" class="relative z-10 w-full max-w-md mx-auto floating-img rounded-2xl shadow-2xl border border-gray-800">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="py-20 bg-cardBg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold font-space mb-4">Tentang <span class="text-neonBlue">Saya</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="w-full md:w-5/12 reveal">
+                    <div class="neon-box p-2 rounded-2xl">
+                        <img src="gambar6.png" alt="Profile" class="w-full rounded-xl object-cover">
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-7/12 reveal">
+                    <h3 class="text-3xl font-semibold mb-4">Halo! Saya <span class="text-gradient">Alfindo Ahmad Akbar</span></h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Saya adalah seorang Web Developer yang berbasis di Lampung, Indonesia. Saya memiliki passion dalam mendesain dan membangun website yang tidak hanya terlihat estetis, tetapi juga berfungsi secara maksimal untuk kebutuhan bisnis (Toko Online, Company Profile, dll).
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <i class="fas fa-calendar-alt text-neonBlue w-5"></i>
+                            <span>Lahir: 03 Maret 2007</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <i class="fas fa-map-marker-alt text-neonBlue w-5"></i>
+                            <span>Lokasi: Lampung, Indonesia</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <i class="fas fa-envelope text-neonBlue w-5"></i>
+                            <span>vesbisma@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <i class="fab fa-instagram text-neonBlue w-5"></i>
+                            <span>@alfindo.aa</span>
+                        </div>
+                    </div>
+
+                    <h4 class="text-xl font-semibold mb-4 text-white">Keahlian (Skills)</h4>
+                    <div class="space-y-4">
+                        <!-- Skill Bar -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">HTML & CSS / Tailwind</span>
+                                <span class="text-sm font-medium text-neonBlue">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-neonBlue to-neonPurple h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">JavaScript & React</span>
+                                <span class="text-sm font-medium text-neonBlue">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-neonBlue to-neonPurple h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">UI/UX Design</span>
+                                <span class="text-sm font-medium text-neonBlue">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-neonBlue to-neonPurple h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan & Harga Section -->
+    <section id="layanan" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold font-space mb-4">Layanan <span class="text-neonPurple">Terbaik</span></h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full mb-6"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto">Solusi digital menyeluruh untuk mengembangkan bisnis Anda di era modern.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            <div class="neon-box p-8 rounded-2xl text-center reveal">
+                <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-6 text-neonBlue text-3xl">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Toko Online (E-Commerce)</h3>
+                <p class="text-gray-400 text-sm">Website jualan canggih dengan fitur keranjang belanja, integrasi pembayaran, dan manajemen produk.</p>
+            </div>
+            <div class="neon-box p-8 rounded-2xl text-center reveal" style="transition-delay: 0.2s;">
+                <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-6 text-neonPurple text-3xl">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Company Profile</h3>
+                <p class="text-gray-400 text-sm">Tingkatkan kredibilitas perusahaan, sekolah, atau cafe Anda dengan website profil yang profesional.</p>
+            </div>
+            <div class="neon-box p-8 rounded-2xl text-center reveal" style="transition-delay: 0.4s;">
+                <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-6 text-neonBlue text-3xl">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Custom Web App</h3>
+                <p class="text-gray-400 text-sm">Pembuatan aplikasi web khusus dengan fitur login (Google, FB, dll), dashboard, dan database.</p>
+            </div>
+        </div>
+
+        <div class="text-center mb-12 reveal">
+            <h3 class="text-3xl font-bold font-space mb-2">Paket <span class="text-gradient">Harga</span></h3>
+            <p class="text-gray-400">Pilih paket yang sesuai dengan kebutuhan bisnismu.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-20">
+            <div class="neon-box p-8 rounded-2xl reveal">
+                <h4 class="text-2xl font-bold mb-2">Basic</h4>
+                <p class="text-gray-400 mb-6">Untuk personal / pemula</p>
+                <div class="text-4xl font-bold text-white mb-6">Mulai Rp 500.000</div>
+                <ul class="space-y-4 mb-8 text-gray-300">
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> 1 Halaman (Landing Page)</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Desain Responsif</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Gratis Domain .com 1 Thn</li>
+                    <li><i class="fas fa-times text-red-400 mr-2"></i> Tanpa Fitur E-Commerce</li>
+                </ul>
+                <a href="https://wa.me/6282185172376?text=Halo%20Alfindo,%20saya%20mau%20order%20Paket%20Web%20Basic" class="block w-full py-3 rounded-xl border border-neonBlue text-center text-neonBlue hover:bg-neonBlue hover:text-black transition">Pilih Paket</a>
+            </div>
+
+            <div class="neon-box p-10 rounded-2xl relative transform scale-105 border-neonPurple reveal" style="box-shadow: 0 0 30px rgba(188, 19, 254, 0.2);">
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-neonBlue to-neonPurple px-4 py-1 rounded-full text-sm font-bold">Terlaris</div>
+                <h4 class="text-2xl font-bold mb-2">Business Pro</h4>
+                <p class="text-gray-400 mb-6">Toko Online / Perusahaan</p>
+                <div class="text-4xl font-bold text-white mb-6">Mulai Rp 1.500.000</div>
+                <ul class="space-y-4 mb-8 text-gray-300">
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Multi Halaman (Max 5)</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Fitur Katalog / Toko</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Gratis Domain & Hosting</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Integrasi WhatsApp API</li>
+                </ul>
+                <a href="https://wa.me/6282185172376?text=Halo%20Alfindo,%20saya%20mau%20order%20Paket%20Business%20Pro" class="block w-full py-3 rounded-xl btn-neon-purple text-center transition">Pilih Paket</a>
+            </div>
+
+            <div class="neon-box p-8 rounded-2xl reveal">
+                <h4 class="text-2xl font-bold mb-2">Custom App</h4>
+                <p class="text-gray-400 mb-6">Aplikasi web kompleks</p>
+                <div class="text-4xl font-bold text-white mb-6">Hubungi Kami</div>
+                <ul class="space-y-4 mb-8 text-gray-300">
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Fitur Custom (Login, DB)</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Dashboard Admin Panel</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Server Premium (VPS)</li>
+                    <li><i class="fas fa-check text-green-400 mr-2"></i> Maintenance 3 Bulan</li>
+                </ul>
+                <a href="https://wa.me/6282185172376?text=Halo%20Alfindo,%20saya%20mau%20konsultasi%20Paket%20Custom%20App" class="block w-full py-3 rounded-xl border border-neonBlue text-center text-neonBlue hover:bg-neonBlue hover:text-black transition">Konsultasi</a>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="text-center mb-8">
+                <h4 class="text-xl font-bold font-space text-gray-300">Metode Pembayaran</h4>
+                <div class="w-16 h-0.5 bg-gray-700 mx-auto mt-2"></div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-university text-3xl mb-2 text-neonBlue"></i>
+                    <span class="text-xs uppercase tracking-widest">Bank Transfer</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-wallet text-3xl mb-2 text-neonPurple"></i>
+                    <span class="text-xs uppercase tracking-widest">E-Wallet (DANA/OVO)</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-qrcode text-3xl mb-2 text-neonBlue"></i>
+                    <span class="text-xs uppercase tracking-widest">QRIS Ready</span>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-xs mt-8">*Pembayaran aman dan pengerjaan dimulai setelah konfirmasi pembayaran.</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-cardBg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold font-space mb-4">Portfolio <span class="text-neonBlue">Karya</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400">Beberapa contoh website yang pernah kami kembangkan untuk klien.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer border border-gray-800">
+                    <img src="gambar9.png" alt="Toko Online" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-neonBlue mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform">Website Toko Online</h4>
+                        <p class="text-sm text-gray-300 transform translate-y-4 group-hover:translate-y-0 transition-transform delay-75">Fashion E-Commerce</p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer border border-gray-800" style="transition-delay: 0.1s;">
+                    <img src="propilecofe.jpeg" alt="Cafe Web" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-neonPurple mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform">Website Cafe</h4>
+                        <p class="text-sm text-gray-300 transform translate-y-4 group-hover:translate-y-0 transition-transform delay-75">Sistem Reservasi & Menu</p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer border border-gray-800" style="transition-delay: 0.2s;">
+                    <img src="gambar7.png" alt="Company Profile" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-neonBlue mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform">Company Profile</h4>
+                        <p class="text-sm text-gray-300 transform translate-y-4 group-hover:translate-y-0 transition-transform delay-75">Agency Konstruksi</p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer border border-gray-800">
+                    <img src="otomotif2.jpeg" alt="Otomotif" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-neonPurple mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform">Website Otomotif</h4>
+                        <p class="text-sm text-gray-300 transform translate-y-4 group-hover:translate-y-0 transition-transform delay-75">Showroom Mobil</p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer border border-gray-800" style="transition-delay: 0.1s;">
+                    <img src="sekolah.jpeg" alt="Sekolah" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-neonBlue mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform">Website Sekolah</h4>
+                        <p class="text-sm text-gray-300 transform translate-y-4 group-hover:translate-y-0 transition-transform delay-75">Sistem Informasi Akademik</p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer border border-gray-800" style="transition-delay: 0.2s;">
+                    <img src="gambar8.png" alt="Dashboard" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-neonPurple mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform">Web Dashboard UI</h4>
+                        <p class="text-sm text-gray-300 transform translate-y-4 group-hover:translate-y-0 transition-transform delay-75">Aplikasi Kasir (POS)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni & FAQ Section -->
+    <section class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Testimoni -->
+                <div class="reveal">
+                    <h2 class="text-3xl font-bold font-space mb-8">Apa Kata <span class="text-gradient">Klien?</span></h2>
+                    <div class="space-y-6">
+                        <div class="neon-box p-6 rounded-2xl">
+                            <div class="flex items-center mb-4">
+                                <img src="https://placehold.co/100x100/1e293b/00f3ff?text=A" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold">Budi Santoso</h4>
+                                    <p class="text-xs text-gray-400">Owner Cafe Senja</p>
+                                </div>
+                                <div class="ml-auto text-yellow-400 text-sm">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm italic">"Hasilnya luar biasa! Website cafe saya jadi lebih modern dan fitur reservasinya sangat membantu operasional kami."</p>
+                        </div>
+                        
+                        <div class="neon-box p-6 rounded-2xl">
+                            <div class="flex items-center mb-4">
+                                <img src="https://placehold.co/100x100/1e293b/bc13fe?text=D" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold">Dina Marlina</h4>
+                                    <p class="text-xs text-gray-400">Founder Dina Fashion</p>
+                                </div>
+                                <div class="ml-auto text-yellow-400 text-sm">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm italic">"Pengerjaan cepat, responsif saat dihubungi. Toko online saya langsung naik omsetnya karena loading web sangat cepat."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="reveal">
+                    <h2 class="text-3xl font-bold font-space mb-8">Pertanyaan <span class="text-neonBlue">Umum</span> (FAQ)</h2>
+                    <div class="space-y-4">
+                        <!-- FAQ Item -->
+                        <div class="border border-gray-800 rounded-xl overflow-hidden bg-cardBg">
+                            <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                                <span class="font-semibold text-gray-200">Apakah harus langganan per tahun?</span>
+                                <i class="fas fa-chevron-down text-neonBlue transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-gray-400 text-sm">
+                                Ya, untuk nama domain (misal: .com) dan server hosting harus diperpanjang setiap tahun agar website tetap bisa diakses publik. Kami menyediakan paket perpanjangan yang terjangkau.
+                            </div>
+                        </div>
+                        <!-- FAQ Item -->
+                        <div class="border border-gray-800 rounded-xl overflow-hidden bg-cardBg">
+                            <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                                <span class="font-semibold text-gray-200">Berapa lama proses pembuatan website?</span>
+                                <i class="fas fa-chevron-down text-neonBlue transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-gray-400 text-sm">
+                                Tergantung kerumitan. Untuk Landing Page biasa memakan waktu 3-5 hari. Untuk Toko Online atau Company Profile sekitar 1-2 minggu.
+                            </div>
+                        </div>
+                        <!-- FAQ Item -->
+                        <div class="border border-gray-800 rounded-xl overflow-hidden bg-cardBg">
+                            <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                                <span class="font-semibold text-gray-200">Apakah saya bisa edit konten sendiri nantinya?</span>
+                                <i class="fas fa-chevron-down text-neonBlue transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-gray-400 text-sm">
+                                Tentu saja. Kami akan memberikan dashboard admin (CMS) yang user-friendly serta panduan singkat cara menggunakannya.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="py-20 bg-cardBg relative border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold font-space mb-4">Mulai <span class="text-gradient">Proyekmu</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400">Punya ide brilian? Mari diskusikan dan wujudkan menjadi website yang nyata.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto neon-box p-8 md:p-12 rounded-3xl reveal">
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Modal for Form Submission -->
+    <div id="successModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="neon-box p-8 rounded-2xl text-center max-w-sm mx-4 transform scale-90 transition-transform duration-300" id="modalContent">
+            <div class="w-16 h-16 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Pesan Terkirim!</h3>
+            <p class="text-gray-400 mb-6">Terima kasih, saya akan segera menghubungi Anda melalui email.</p>
+            <button onclick="closeModal()" class="btn-neon px-6 py-2 rounded-full w-full">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6282185172376" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(34,197,94,0.5)] hover:bg-green-400 hover:scale-110 transition-all z-50 animate-bounce">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-16 pb-8 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <a href="#" class="text-2xl font-space font-bold tracking-wider block mb-4">
+                        ALFIN<span class="text-gradient">DO.</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Membantu UMKM dan pengusaha muda beralih ke digital dengan website profesional dan elegan.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-neonBlue hover:bg-gray-800 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-800 transition"><i class="fab fa-tiktok"></i></a>
+                        <a href="mailto:vesbisma@gmail.com" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-neonPurple hover:bg-gray-800 transition"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-space">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#beranda" class="hover:text-neonBlue transition">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-neonBlue transition">Tentang</a></li>
+                        <li><a href="#layanan" class="hover:text-neonBlue transition">Layanan & Harga</a></li>
+                        <li><a href="#portfolio" class="hover:text-neonBlue transition">Portfolio</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-space">Kontak Info</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-neonBlue"></i> Lampung, Indonesia</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-neonPurple"></i> vesbisma@gmail.com</li>
+                        <li class="flex items-center"><i class="fab fa-instagram mr-3 text-neonBlue"></i> @alfindo.aa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Alfindo Ahmad Akbar. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Didesain dengan <i class="fas fa-heart text-red-500 mx-1"></i> & Kode.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Loading Screen
+    window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 500);
+    }, 800);
+});
+
+   // 2. Navbar Scroll Effect & Mobile Menu
+   const navbar = document.getElementById('navbar');
+   const mobileBtn = document.getElementById('mobile-menu-btn');
+   const mobileMenu = document.getElementById('mobile-menu');
+   const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('shadow-lg', 'bg-opacity-90');
+        navbar.classList.remove('py-2');
+    } else {
+        navbar.classList.remove('shadow-lg', 'bg-opacity-90');
+        navbar.classList.add('py-2');
+    }
+});
+
+    mobileBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+});
+
+     // Tutup menu mobile saat link diklik
+     mobileLinks.forEach(link => {
+     link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+    });
+});
+
+       // 3. Scroll Reveal Animation
+        function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 100;
+
+        if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+        }
+    }
+}
+window.addEventListener("scroll", reveal);
+reveal(); // Jalankan saat awal load
+
+    // 4. FAQ Accordion Logic
+      const faqBtns = document.querySelectorAll('.faq-btn');
+      faqBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+    });
+});
+    </script>
+</body>
+</html>
